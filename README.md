@@ -31,7 +31,7 @@ This tool runs automatically via **Windows Task Scheduler at 07:00 a.m.** (in th
 ## Project Structure
 
 ```text
-saturday-summary-engine/
+saturday-summary-data/
 ├─ Models/
 │  └─ AppConfig.cs           # Strongly typed config schema
 ├─ Services/
@@ -49,11 +49,27 @@ saturday-summary-engine/
 
 ## Quick Start (Local Demo)
 
-Requires [.NET SDK](https://dotnet.microsoft.com/download) (built with `.NET 10`, compatible with `.NET 8+`).
+Requires [.NET 8 SDK](https://dotnet.microsoft.com/download) or newer.
 
 ```bash
 # Run against the bundled sample-data/ for 2026-01-10
 dotnet run -- --date 20260110
+```
+
+### Sample Console Output
+
+```text
+[07:00:00] [INFO] Loaded config: config.example.json
+[07:00:00] [INFO] Starting summary run | Date=20260110 | MonthFilter=202601*.csv | Exclude=*_test.csv
+[07:00:00] [SKIP] Excluded test file: BELT4/JIG1/20260110_test.csv
+[07:00:00] [WARN] Missing/offline JIG folder (continuing): ModelAlpha/BELT4/JIG3
+[07:00:00] [OK  ] ModelAlpha / BELT4  -> summary_QC_BELT4_20260110.csv + .txt (5 rows)
+[07:00:00] [OK  ] ModelAlpha / BELT6  -> summary_QC_BELT6_20260110.csv + .txt (2 rows)
+[07:00:00] [OK  ] ModelAlpha MASTER -> summary_QC_ALL_20260110.csv + .txt (7 total rows from 9 belt(s))
+[07:00:00] [OK  ] ModelBeta / BELT3  -> summary_QC_BELT3_20260110.csv + .txt (4 rows)
+[07:00:00] [OK  ] ModelBeta MASTER -> summary_QC_ALL_20260110.csv + .txt (4 total rows from 1 belt(s))
+[07:00:00] [DONE] Run complete | Models=2 | Belts=10 | JIGs=5/58 online | Merged=5 | Skipped=1 | Rows=11 | Outputs=24 files
+[07:00:00] [DB  ] SQL Server import is disabled in config (demo mode) — skipping DB upsert.
 ```
 
 Running the demo will:
@@ -71,6 +87,10 @@ Running the demo will:
 4. Schedule `SaturdaySummaryEngine.exe` daily at `07:00` via Windows Task Scheduler.
 
 ---
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ## Author
 
