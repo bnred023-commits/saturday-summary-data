@@ -28,6 +28,22 @@ This tool runs automatically via **Windows Task Scheduler at 07:00 a.m.** (in th
 
 ---
 
+## System Flow
+
+```mermaid
+flowchart LR
+    T["Windows Task Scheduler<br/>07:00 a.m. (Between Shifts)"] --> CFG["Load config.json<br/>2 Models · 10 Belts · 58 PCs"]
+    CFG --> SCAN["Scan NAS Folders<br/>YYYYMM*.csv"]
+    SCAN --> FILT{"Ends with<br/>_test.csv?"}
+    FILT -- "Yes" --> SKIP["Skip Before Read<br/>[SKIP] logged"]
+    FILT -- "No" --> STREAM["Stream Read/Write<br/>Skip Header & Blank Lines"]
+    STREAM --> ATOM["Atomic Write (.tmp -> Move)<br/>24 CSV + TXT Outputs"]
+    ATOM --> LOG["Persistent Log<br/>Center/logs/run_log.txt"]
+    ATOM --> DB["SQL Server (MSSQL)<br/>Idempotent NOT EXISTS Upsert"]
+```
+
+---
+
 ## Project Structure
 
 ```text
