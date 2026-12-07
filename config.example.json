@@ -1,0 +1,53 @@
+{
+  "NasRoot": "./sample-data/nas",
+  "OutputRoot": "./output/Center",
+  "LogPath": "./output/Center/logs/run_log.txt",
+  "TimeZoneId": "Asia/Bangkok",
+  "ExcludeSuffix": "_test.csv",
+  "HeaderColumns": [
+    "Date",
+    "Time",
+    "ModelCode",
+    "Belt",
+    "JigNo",
+    "UnitID",
+    "StationID",
+    "TestStatus",
+    "MetricA",
+    "MetricB",
+    "Result"
+  ],
+  "Models": [
+    {
+      "Name": "ModelAlpha",
+      "ProcessFolder": "Final_QC",
+      "OutputPrefix": "summary_QC",
+      "ProgramCode": "PROG-A01",
+      "Belts": [
+        { "BeltName": "BELT4",  "Jigs": [1, 2, 3, 4, 5, 6, 7] },
+        { "BeltName": "BELT5",  "Jigs": [1, 2, 3, 4, 5, 6] },
+        { "BeltName": "BELT6",  "Jigs": [1, 2, 3, 4, 5, 6, 7] },
+        { "BeltName": "BELT8",  "Jigs": [1, 2, 3, 4, 5, 6] },
+        { "BeltName": "BELT9",  "Jigs": [1, 2, 3, 4, 5, 6] },
+        { "BeltName": "BELT10", "Jigs": [1, 2, 3, 4, 5, 6, 7] },
+        { "BeltName": "BELT11", "Jigs": [1, 2, 3, 4, 5, 6] },
+        { "BeltName": "BELT12", "Jigs": [1, 2, 3, 4, 5] },
+        { "BeltName": "BELT13", "Jigs": [1, 2, 3, 4, 5, 6] }
+      ]
+    },
+    {
+      "Name": "ModelBeta",
+      "ProcessFolder": "Final_QC",
+      "OutputPrefix": "summary_QC",
+      "ProgramCode": "PROG-B01",
+      "Belts": [
+        { "BeltName": "BELT3", "Jigs": [2, 7] }
+      ]
+    }
+  ],
+  "Sql": {
+    "Enabled": false,
+    "ConnectionString": "Server=YOUR_SQL_SERVER;Database=InspectionDB;User Id=YOUR_USER;Password=YOUR_PASSWORD;TrustServerCertificate=True;",
+    "TableName": "InspectionLogs"
+  }
+}

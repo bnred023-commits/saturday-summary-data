@@ -1,0 +1,2 @@
+Date,Time,ModelCode,Belt,JigNo,UnitID,StationID,TestStatus,MetricA,MetricB,Result
+2026-01-10,07:55:00,ALPHA-01,BELT4,JIG1,TEST-DUMMY,ST-01,DIAG,0.00,0.0,TEST
